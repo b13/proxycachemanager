@@ -49,10 +49,14 @@ UserTsConfig option:
 
 `options.clearCache.proxy = 0`
 
-Credits
--------
+## Credits
 
-The extension was created taken all the great from Andreas Gellhaus, Tom Rüther into account, as well
+Proxy Cache Manager is maintained by [b13 GmbH](https://b13.com/?utm_source=proxycachemanager&utm_medium=readme), Stuttgart, Germany.
+
+The extension was created taking all the great work from Andreas Gellhaus and Tom Rüther into account, as well
 as `moc_varnish` and `cacheinfo` as great work before.
 
-[Find more TYPO3 extensions we have developed](https://b13.com/useful-typo3-extensions-from-b13-to-you) that help us deliver value in client projects. As part of the way we work, we focus on testing and best practices to ensure long-term performance, reliability, and results in all our code.
+[Find more TYPO3 extensions we have developed](https://b13.com/useful-typo3-extensions-from-b13-to-you?utm_source=proxycachemanager&utm_medium=readme)
+that help us deliver value in client projects. As part of our work, we focus on
+testing and best practices to ensure long-term performance, reliability, and
+results in all our code.
