@@ -56,7 +56,7 @@ Proxy Cache Manager is maintained by [b13 GmbH](https://b13.com/?utm_source=prox
 The extension was created taking all the great work from Andreas Gellhaus and Tom Rüther into account, as well
 as `moc_varnish` and `cacheinfo` as great work before.
 
-[Find more TYPO3 extensions we have developed](https://b13.com/useful-typo3-extensions-from-b13-to-you?utm_source=proxycachemanager&utm_medium=readme)
+[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=proxycachemanager&utm_medium=readme)
 that help us deliver value in client projects. As part of our work, we focus on
 testing and best practices to ensure long-term performance, reliability, and
 results in all our code.
