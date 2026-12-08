@@ -51,12 +51,12 @@ UserTsConfig option:
 
 ## Credits
 
-Proxy Cache Manager is maintained by [b13 GmbH](https://b13.com/?utm_source=proxycachemanager&utm_medium=readme), Stuttgart, Germany.
+Proxy Cache Manager is maintained by [b13 GmbH](https://b13.com/?utm_source=readme&utm_medium=referral&utm_campaign=proxycachemanager), Stuttgart, Germany.
 
 The extension was created taking all the great work from Andreas Gellhaus and Tom Rüther into account, as well
 as `moc_varnish` and `cacheinfo` as great work before.
 
-[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=proxycachemanager&utm_medium=readme)
+[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=readme&utm_medium=referral&utm_campaign=proxycachemanager)
 that help us deliver value in client projects. As part of our work, we focus on
 testing and best practices to ensure long-term performance, reliability, and
 results in all our code.
