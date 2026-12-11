@@ -22,7 +22,12 @@ use B13\Proxycachemanager\ProxyConfiguration;
 use Psr\Log\LoggerAwareTrait;
 use TYPO3\CMS\Core\Cache\Backend\Typo3DatabaseBackend;
 use TYPO3\CMS\Core\Cache\Frontend\FrontendInterface;
+use TYPO3\CMS\Core\Cache\Frontend\VariableFrontend;
+use TYPO3\CMS\Core\Crypto\HashService;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Serializer\AuthenticatedMessageDeserializer;
+use TYPO3\CMS\Core\Serializer\DeserializationService;
+use TYPO3\CMS\Core\Serializer\Exception\DeserializerException;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
@@ -35,6 +40,7 @@ class ReverseProxyCacheBackend extends Typo3DatabaseBackend
     use LoggerAwareTrait;
     protected ?ProxyProviderInterface $reverseProxyProvider = null;
     protected ?FrontendInterface $frontend = null;
+    protected ?AuthenticatedMessageDeserializer $deserializer = null;
 
     /**
      * Keep a reference to the frontend: entries are serialized (and HMAC-signed)
@@ -131,19 +137,53 @@ class ReverseProxyCacheBackend extends Typo3DatabaseBackend
 
     /**
      * Fetch all URLs in the cache.
+     *
+     * The URLs are decoded from the rows of a single query. Resolving them through the
+     * frontend would run one more query per row, which makes flushing a cache with many
+     * entries (e.g. "Flush frontend caches" in the backend) take minutes.
      */
     protected function getAllCachedUrls(): array
     {
         $urls = [];
         $conn = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable($this->cacheTable);
-        $rows = $conn->select(['identifier', 'content'], $this->cacheTable)->fetchAllAssociative();
-        foreach ($rows as $row) {
-            $url = $this->resolveCachedUrl((string)$row['identifier'], $row['content']);
+        $result = $conn->select(['identifier', 'content'], $this->cacheTable);
+        while ($row = $result->fetchAssociative()) {
+            $url = $this->decodeCachedUrl((string)$row['content']);
             if ($url !== null) {
-                $urls[] = $url;
+                $urls[$url] = true;
             }
         }
-        return array_values(array_unique($urls));
+        return array_keys($urls);
+    }
+
+    /**
+     * Decodes the URL from the raw content of a cache row, the same way the
+     * VariableFrontend does on get(), without loading the row again.
+     */
+    protected function decodeCachedUrl(string $rawContent): ?string
+    {
+        if ($rawContent !== '' && $this->compression) {
+            $rawContent = @gzuncompress($rawContent);
+            if ($rawContent === false) {
+                return null;
+            }
+        }
+
+        // Legacy: rows from < 5.0.0 stored the plain URL directly.
+        if (preg_match('#^https?://#', $rawContent)) {
+            return $rawContent;
+        }
+
+        if (!$this->frontend instanceof VariableFrontend) {
+            return null;
+        }
+        try {
+            $this->deserializer ??= new AuthenticatedMessageDeserializer(new HashService(), new DeserializationService());
+            $url = $this->deserializer->deserialize($rawContent, VariableFrontend::class);
+        } catch (DeserializerException) {
+            return null;
+        }
+        return is_string($url) && $url !== '' ? $url : null;
     }
 
     /**
