@@ -2,7 +2,7 @@
 	"name": "b13/proxycachemanager",
 	"description": "TYPO3 Extension that automatically flushes cached URLs within a proxy / CDN.",
 	"keywords": ["typo3", "cdn", "varnish", "cache", "purge", "proxy"],
-	"homepage": "https://b13.com/",
+	"homepage": "https://b13.com/typo3-extensions?utm_source=packagist&utm_medium=referral&utm_campaign=proxycachemanager",
 	"type": "typo3-cms-extension",
 	"license": "GPL-2.0-or-later",
 	"authors": [
@@ -12,8 +12,9 @@
 		}
 	],
 	"support": {
-		"general": "https://github.com/b13/proxycachemanager/",
-		"issues": "https://github.com/b13/proxycachemanager/issues/"
+		"docs": "https://b13.com/typo3-extensions/proxycachemanager/documentation?utm_source=packagist&utm_medium=referral&utm_campaign=proxycachemanager",
+		"issues": "https://github.com/b13/proxycachemanager/issues",
+		"source": "https://github.com/b13/proxycachemanager"
 	},
 	"config": {
 		"vendor-dir": ".Build/vendor",
