@@ -46,7 +46,7 @@ class CacheService implements SingletonInterface
     protected function getPublicUrlsInFolder(Folder $folder): array
     {
         $urls = [];
-        $files = $folder->getFiles();
+        $files = $folder->getFiles(recursive: true);
         foreach ($files as $file) {
             $urls[] = $file->getPublicUrl();
         }
