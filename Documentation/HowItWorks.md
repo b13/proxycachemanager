@@ -11,3 +11,6 @@ The `tx_proxy` cache is in the cache groups `pages` and `proxy`, so it is flushe
 
 When a file or folder is replaced, renamed, moved, or deleted, or a file is added, the extension
 purges the public URLs of the affected files as well, so the CDN does not keep delivering the old file.
+
+When a folder is renamed or moved, only the files directly in that folder are purged, not the files in
+its subfolders. The same applies when a deleted folder is moved to a recycler folder.

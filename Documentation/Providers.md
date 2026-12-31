@@ -68,7 +68,7 @@ final class MyProxyProvider implements ProxyProviderInterface
         return true;
     }
 
-    // Return false for requests the CDN does not cache
+    // Required by the interface, currently not called
     public function shouldRequestBeMarkedAsCached(ServerRequestInterface $request): bool
     {
         return true;
